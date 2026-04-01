@@ -1,0 +1,40 @@
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.settings-modal {
+  width: 420px;
+  background: var(--modal-bg, rgba(10,10,11,0.95));
+  color: var(--foreground);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.settings-header { display:flex; align-items:center; gap:12px; }
+.settings-body { margin-top:12px; }
+
+.switch {
+  width: 46px;
+  height: 26px;
+  background: #2b2b2b;
+  border-radius: 999px;
+  padding: 3px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+}
+.switch .knob {
+  width: 20px;
+  height: 20px;
+  background: #cfcfcf;
+  border-radius: 999px;
+  transition: transform 150ms ease;
+}
+.switch .knob.on { transform: translateX(20px); background: var(--accent, #7c3aed); }

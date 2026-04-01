@@ -1,0 +1,37 @@
+<header class="flex items-center justify-between h-16 px-6 bg-polux-bg/80 backdrop-blur-sm border-b border-[#ffffff10] sticky top-0 z-10">
+  <!-- Search Bar -->
+  <div class="flex-1 max-w-2xl relative">
+    <lucide-icon
+      name="search"
+      class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"
+    ></lucide-icon>
+    <input
+      type="text"
+      placeholder="Search project..."
+      class="w-full h-10 pl-10 pr-4 bg-[#ffffff05] border border-[#ffffff10] rounded-xl text-sm text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-polux-accent/50 focus:bg-[#ffffff08] transition-all"
+      (input)="onSearch($event)"
+    />
+  </div>
+
+  <!-- Actions -->
+  <div class="flex items-center gap-4 ml-6">
+    <button class="p-2 text-zinc-400 hover:text-white hover:bg-[#ffffff05] rounded-lg transition-all relative" aria-label="Notifications">
+      <lucide-icon name="bell" class="w-5 h-5"></lucide-icon>
+      <span class="absolute top-2 right-2 w-2 h-2 bg-polux-accent rounded-full border-2 border-polux-bg"></span>
+    </button>
+    <button (click)="openSettings()" class="p-2 text-zinc-400 hover:text-white hover:bg-[#ffffff05] rounded-lg transition-all" aria-label="Settings">
+      <lucide-icon name="settings" class="w-5 h-5"></lucide-icon>
+    </button>
+    <button class="p-2 text-zinc-400 hover:text-white hover:bg-[#ffffff05] rounded-lg transition-all" aria-label="Help">
+      <lucide-icon name="help-circle" class="w-5 h-5"></lucide-icon>
+    </button>
+    <div class="w-px h-6 bg-[#ffffff10] mx-1"></div>
+    <button class="flex items-center gap-2 p-1.5 pl-2 hover:bg-[#ffffff05] rounded-xl border border-transparent transition-all group" aria-label="User Profile">
+      <div class="w-8 h-8 rounded-full bg-[#ffffff05] flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:bg-[#ffffff10] transition-all">
+        <lucide-icon name="user" class="w-4 h-4"></lucide-icon>
+      </div>
+    </button>
+  </div>
+</header>
+
+<app-settings-modal *ngIf="showSettings" (closed)="onModalClosed()"></app-settings-modal>

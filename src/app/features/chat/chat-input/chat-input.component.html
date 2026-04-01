@@ -1,0 +1,53 @@
+<div class="px-6 bg-polux-bg/80 backdrop-blur-xl border-t border-[#ffffff05]" [style.height.px]="height()">
+  <div class="max-w-4xl mx-auto relative group h-full flex flex-col">
+
+    <!-- Resizer: drag to change input height -->
+    <div class="resizer-bar w-full" role="separator" (pointerdown)="startResize($event)"></div>
+
+    <!-- Input Field -->
+    <div class="relative flex items-end gap-2 p-1.5 rounded-2xl bg-[#ffffff03] border border-[#ffffff08] focus-within:border-polux-accent/30 focus-within:bg-[#ffffff05] transition-all duration-300 flex-1">
+      
+      <!-- Toolbox (left) -->
+      <button class="p-2.5 text-zinc-500 hover:text-zinc-300 hover:bg-[#ffffff05] rounded-xl transition-all">
+        <lucide-icon name="wrench" class="w-4 h-4"></lucide-icon>
+      </button>
+
+      <!-- Textarea -->
+      <textarea
+        [(ngModel)]="message"
+        (keydown.enter)="$event.preventDefault(); onSend()"
+        placeholder="How can Polux help you with your task today?"
+        class="flex-1 h-full py-2.5 bg-transparent border-none outline-none text-[14px] text-white placeholder-zinc-500 resize-none custom-scrollbar"
+      ></textarea>
+
+      <!-- Actions (right) -->
+      <div class="flex items-center gap-1.5 pb-0.5 pr-0.5">
+        <button class="p-2.5 text-zinc-500 hover:text-zinc-300 hover:bg-[#ffffff05] rounded-xl transition-all">
+          <lucide-icon name="cloud-download" class="w-4 h-4"></lucide-icon>
+        </button>
+        
+        <button 
+          (click)="onSend()"
+          [disabled]="!message().trim()"
+          class="p-2.5 bg-polux-accent text-white rounded-xl hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] disabled:opacity-20 disabled:grayscale disabled:hover:shadow-none transition-all duration-300"
+        >
+          <lucide-icon name="rocket" class="w-4 h-4"></lucide-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Hints -->
+    <div class="mt-2 flex items-center justify-between px-2 pt-2">
+      <div class="flex gap-4">
+        <span class="text-[9px] text-zinc-600 uppercase tracking-widest font-bold flex items-center gap-1.5">
+          <span class="w-1 h-1 bg-polux-accent rounded-full"></span>
+          Press Enter to send
+        </span>
+      </div>
+      <span class="text-[9px] text-zinc-700 font-medium">
+        v0.1.0-alpha
+      </span>
+    </div>
+
+  </div>
+</div>

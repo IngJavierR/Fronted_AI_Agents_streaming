@@ -1,0 +1,154 @@
+@import "highlight.js/styles/atom-one-dark.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans m-0 antialiased;
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+:root {
+  --background: #0a0a0b;
+  --foreground: #ffffff;
+  --accent: #7c3aed;
+  --modal-bg: rgba(10,10,11,0.95);
+  /* RGB variables for Tailwind runtime colors */
+  --polux-bg-rgb: 10 10 11;
+  --polux-card-rgb: 22 22 24;
+  --polux-accent-rgb: 124 58 237; /* #7c3aed */
+  /* Muted text by default (dark theme) */
+  --muted-rgb: 148 163 184; /* zinc-400-ish */
+  --muted-weak-rgb: 226 232 240; /* zinc-200-ish */
+  /* hover/overlay colors (rgba strings) */
+  --hover-overlay-dark: rgba(255,255,255,0.04);
+  --hover-overlay-light: rgba(0,0,0,0.04);
+  --border-divider-dark: rgba(255,255,255,0.06);
+  --border-divider-light: rgba(15,23,42,0.06);
+}
+
+/* Light theme overrides */
+html.light {
+  --background: #ffffff;
+  --foreground: #0b0b0b;
+  --accent: #7c3aed;
+  --modal-bg: rgba(255,255,255,0.96);
+  --polux-bg-rgb: 255 255 255;
+  --polux-card-rgb: 245 245 245;
+  --polux-accent-rgb: 124 58 237;
+}
+
+/* Hover overlay adapts to theme */
+:root {
+  --hover-overlay: var(--hover-overlay-dark);
+  --border-divider: var(--border-divider-dark);
+}
+html.light {
+  --hover-overlay: var(--hover-overlay-light);
+  --border-divider: var(--border-divider-light);
+}
+
+.hover-overlay:hover { background: var(--hover-overlay) !important; }
+.bg-overlay { background: var(--hover-overlay) !important; }
+.border-divider { border-color: var(--border-divider) !important; }
+
+/* Active item styling (parent anchor has class `active` from routerLinkActive) */
+.group.active .active-text { color: var(--foreground) !important; }
+.group.active .active-icon { color: rgb(var(--polux-accent-rgb)) !important; }
+
+/* Ensure text on accent backgrounds stays white */
+.text-on-accent { color: #ffffff !important; }
+
+/* Left indicator for active nav item */
+.left-indicator { display: none; }
+.group.active > .left-indicator { display: block; }
+
+/* Also make the active anchor background slightly highlighted */
+.group.active { background: var(--hover-overlay) !important; }
+
+
+/* Light-mode overrides for Tailwind utility classes that assume dark backgrounds */
+html.light {
+  /* Muted text color for various text-zinc-* utilities */
+  --muted-rgb: 75 85 99; /* slate-600 */
+  --muted-weak-rgb: 107 114 128; /* slate-500 */
+}
+
+html.light .text-zinc-200 { color: rgb(var(--muted-weak-rgb)) !important; }
+html.light .text-zinc-300 { color: rgb(var(--muted-rgb)) !important; }
+html.light .text-zinc-400 { color: rgb(var(--muted-rgb)) !important; }
+html.light .text-zinc-500 { color: rgb(var(--muted-rgb)) !important; }
+html.light .text-zinc-600 { color: rgb(var(--muted-rgb)) !important; }
+
+/* Replace translucent white overlays (used for hover/bg in dark) with subtle dark overlays in light mode */
+html.light [class*="bg-[#ffffff05]"] { background-color: rgba(0,0,0,0.03) !important; }
+html.light [class*="bg-[#ffffff08]"] { background-color: rgba(0,0,0,0.06) !important; }
+html.light [class*="bg-[#ffffff03]"] { background-color: rgba(0,0,0,0.02) !important; }
+
+/* Replace thin white borders with subtle dark borders in light mode */
+html.light [class*="border-[#ffffff10]"] { border-color: rgba(15,23,42,0.06) !important; }
+html.light [class*="border-[#ffffff08]"] { border-color: rgba(15,23,42,0.04) !important; }
+html.light .bg-\[\#ffffff10\] { background-color: rgba(0,0,0,0.04) !important; }
+
+/* Specific small elements */
+html.light .placeholder\:text-zinc-600::placeholder { color: rgb(var(--muted-weak-rgb)) !important; }
+
+/* Ensure polux-accent utilities remain visible in light mode */
+html.light .text-polux-accent { color: rgb(var(--polux-accent-rgb)) !important; }
+html.light .bg-polux-accent\/10 { background-color: rgb(var(--polux-accent-rgb) / 0.12) !important; }
+html.light .border-polux-accent\/20 { border-color: rgb(var(--polux-accent-rgb) / 0.2) !important; }
+
+/* Fallback for inline classes that use bracket notation */
+html.light [class*="text-polux-accent"] { color: rgb(var(--polux-accent-rgb)) !important; }
+html.light [class*="bg-polux-accent"] { background-color: rgb(var(--polux-accent-rgb) / 0.12) !important; }
+html.light [class*="border-polux-accent"] { border-color: rgb(var(--polux-accent-rgb) / 0.2) !important; }
+
+/* Make `text-white` visible in light mode (use foreground variable) */
+html.light .text-white { color: var(--foreground) !important; }
+html.light .group-hover\:text-white { color: var(--foreground) !important; }
+html.light .hover\:text-white:hover { color: var(--foreground) !important; }
+
+
+
+/* Dark theme overrides */
+html.dark {
+  --background: #0a0a0b;
+  --foreground: #ffffff;
+  --accent: #7c3aed;
+  --modal-bg: rgba(10,10,11,0.95);
+  --polux-bg-rgb: 10 10 11;
+  --polux-card-rgb: 22 22 24;
+  --polux-accent-rgb: 124 58 237;
+}
+
+/* Theme-aware utility classes */
+.text-foreground { color: var(--foreground) !important; }
+.text-muted { color: rgb(var(--muted-rgb)) !important; }
+.text-muted-weak { color: rgb(var(--muted-weak-rgb)) !important; }
+
+.bg-panel { background-color: rgb(var(--polux-bg-rgb) / 1) !important; }
+.bg-surface { background-color: rgb(var(--polux-card-rgb) / 1) !important; }
+.bg-surface-2 { background-color: rgb(var(--polux-card-rgb) / 0.85) !important; }
+
+.border-muted { border-color: rgba(var(--polux-accent-rgb) / 0.08) !important; }
+
+/* Input/textarea surface */
+.bg-input { background-color: rgb(var(--polux-bg-rgb) / 0.03) !important; }
+
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}

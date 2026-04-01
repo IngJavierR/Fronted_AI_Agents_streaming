@@ -1,0 +1,20 @@
+<div class="settings-backdrop" (click)="close()">
+  <div class="settings-modal" (click)="$event.stopPropagation()">
+    <div class="settings-header">
+      <h3 class="text-lg">Site Settings</h3>
+      <button class="ml-auto p-1" (click)="close()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="settings-body">
+      <label class="flex items-center justify-between gap-4">
+        <div>
+          <div class="font-medium">Theme</div>
+          <div class="text-sm text-zinc-400">Switch between Light and Dark</div>
+        </div>
+        <button class="switch" (click)="toggleTheme()" [attr.aria-pressed]="isDark">
+          <span class="knob" [class.on]="isDark"></span>
+        </button>
+      </label>
+    </div>
+  </div>
+</div>

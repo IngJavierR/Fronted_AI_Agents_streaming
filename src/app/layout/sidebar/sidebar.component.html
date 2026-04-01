@@ -1,0 +1,46 @@
+<aside class="flex flex-col h-screen bg-polux-bg border-r border-divider text-muted overflow-hidden transition-all duration-200"
+       [class.w-64]="!collapsed()" [class.w-16]="collapsed()">
+  <!-- Logo / Hamburger -->
+  <div class="p-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <h1 class="text-xl font-bold bg-gradient-to-r font-bold tracking-tight text-white bg-clip-text tracking-tight" [class.hidden]="collapsed()">Polux</h1>
+      <span class="text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase mt-0.5" [class.hidden]="collapsed()">Control Tower</span>
+    </div>
+    <button class="p-2 rounded-md hover:bg-[#ffffff05]" (click)="toggleCollapsed()" aria-label="Toggle sidebar">
+      <lucide-icon name="menu" class="w-5 h-5"></lucide-icon>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 px-3 space-y-1 overflow-y-auto mt-4 custom-scrollbar">
+    @for (item of menuItems(); track item.id) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="flex items-center px-3 py-2.5 rounded-lg transition-all duration-200 group hover-overlay"
+        [class.justify-center]="collapsed()"
+      >
+        <lucide-icon
+          [name]="item.icon"
+          class="w-[18px] h-[18px] group-hover:text-polux-accent transition-colors active-icon"
+        ></lucide-icon>
+        <span class="text-[12px] font-medium tracking-wide active-text uppercase ml-3" [class.hidden]="collapsed()">{{ item.label }}</span>
+        <div class="left-indicator absolute left-0 w-1 h-6 bg-polux-accent rounded-r-full"></div>
+      </a>
+    }
+  </nav>
+
+  <!-- User Profile -->
+  <div class="p-4 bg-overlay border-t border-divider">
+    <div class="flex items-center gap-3 p-2 rounded-xl bg-surface border border-divider">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-polux-accent to-purple-800 flex items-center justify-center text-on-accent font-bold text-sm">
+        JD
+      </div>
+      <div class="flex flex-col" [class.hidden]="collapsed()">
+        <span class="text-[13px] font-semibold text-foreground">John Dev</span>
+        <span class="text-[11px] text-muted">SRE Lead</span>
+      </div>
+    </div>
+  </div>
+</aside>

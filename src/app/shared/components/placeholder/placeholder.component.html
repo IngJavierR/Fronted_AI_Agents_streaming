@@ -1,0 +1,20 @@
+<div class="flex flex-col h-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <header class="px-8 pt-6 pb-4">
+    <div class="flex justify-between items-end">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">{{ title() }}</h2>
+        <p class="text-zinc-500 text-sm mt-1">Specific chat and insights orchestrator.</p>
+      </div>
+      <div class="flex gap-2 mb-1">
+        <span class="px-2 py-1 rounded-md bg-polux-accent/10 border border-polux-accent/20 text-polux-accent text-[10px] font-bold uppercase tracking-wider">
+          LIVE CONTEXT
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Integration of the REAL Chat Component -->
+  <div class="flex-1 min-h-0">
+    <app-chat [context]="context()"></app-chat>
+  </div>
+</div>

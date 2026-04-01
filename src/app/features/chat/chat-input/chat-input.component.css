@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.resizer-bar {
+  height: 8px;
+  cursor: row-resize;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.02));
+}
+
+.resizer-bar:active {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04));
+}
